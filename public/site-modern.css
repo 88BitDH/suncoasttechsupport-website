@@ -69,3 +69,49 @@ body .sc-a11y-toggle{font-size:14px}
 .sc-unified-head .sc-head-nav a:hover{background:#eaf4ff}
 .sc-unified-head a:focus-visible{outline:3px solid #ef9b36;outline-offset:2px}
 @media(max-width:760px){.sc-unified-head .sc-head-row{flex-wrap:wrap;gap:10px}.sc-unified-head .sc-head-brand{font-size:18px}.sc-unified-head .sc-head-brand img{width:48px;height:48px}.sc-unified-head .sc-head-ctas{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sc-unified-head .sc-head-ctas a{font-size:13px;white-space:normal;text-align:center;padding:8px 5px}.sc-unified-head .sc-head-nav-inner{width:calc(100% - 24px)}}
+
+
+/* 2026-12-05 residential mobile readability and contact accessibility.
+   Desktop navigation and existing accessibility settings are retained. */
+.sc-residential-mobile-bar{display:none}
+@media(max-width:760px){
+  html{scroll-padding-top:16px!important;scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  html body:has(.sc-residential-mobile-bar){padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+  html body :is(.sc-unified-head,.sc-sticky-pair,.sc-shared-header,.expert-sticky-shell,.nav-menu,header){position:relative!important;top:auto!important}
+  html body :is(.section,.section-wrap){scroll-margin-top:12px!important}
+  html body:has(.sc-residential-mobile-bar) :is(.sc-side-contact,.top-call-strip,.mobile-sticky-contact,.sticky-call,.sc-head-ctas,.header-actions){display:none!important}
+  html body .sc-unified-head .sc-head-row{min-width:0!important;max-width:100%!important;gap:10px!important}
+  html body .sc-unified-head .sc-head-brand{max-width:100%!important;min-width:0!important}
+  html body .sc-unified-head .sc-head-brand>span{overflow-wrap:anywhere}
+  html body .sc-unified-head .sc-head-subtitle{font-size:15px!important;line-height:1.45!important}
+  html body .sc-unified-head .sc-head-nav-inner{flex-wrap:wrap!important;min-width:0!important;gap:4px 6px!important;overflow:visible!important}
+  html body .sc-unified-head .sc-head-nav-inner>a,
+  html body .sc-unified-head .sc-service-menu>summary{min-height:44px!important;height:auto!important;max-width:100%!important;white-space:normal!important;font-size:15px!important}
+  html body .sc-unified-head .sc-service-menu{height:auto!important;min-height:44px!important;max-height:none!important;max-width:100%!important}
+  html body .sc-unified-head .sc-service-menu[open]{display:block!important;flex:1 0 100%!important;width:100%!important;order:0!important}
+  html body .sc-unified-head .sc-service-menu[open] .sc-service-dropdown{
+    position:static!important;inset:auto!important;display:flex!important;width:100%!important;max-width:100%!important;max-height:none!important;margin:4px 0 0!important;overflow:visible!important;box-sizing:border-box
+  }
+  html body .sc-unified-head .sc-service-dropdown a{display:flex!important;align-items:center;min-height:44px!important;white-space:normal!important;font-size:15px!important;overflow-wrap:anywhere}
+  html body .sc-unified-head .sc-service-menu:not([open]) .sc-service-dropdown{display:none!important}
+  html body a:is([href^="tel:"],[href^="sms:"]){display:inline-flex;align-items:center;min-height:44px!important;min-width:44px;box-sizing:border-box;vertical-align:middle}
+  html body .sc-business-footer a:is([href^="tel:"],[href^="sms:"]),html body .footer-card a:is([href^="tel:"],[href^="sms:"]){font-size:16px!important}
+  html body :is(.sc-business-footer,.footer-card) nav a{display:inline-flex;align-items:center;min-height:44px!important;font-size:16px}
+  html body :is(.sc-business-footer,.footer-card) p,html body :is(.sc-copyright,.footer-service-area,.review-source,.google-review-label,.testimonial cite,.review-card cite,.mini,.form-note,.privacy-note,.fineprint,.sc-pricing-note){font-size:max(15px,var(--sc-reader-font,15px))!important;line-height:1.55!important}
+  html body :is(.hero-grid,.hero-photo-column,.expert-profile-layout,.sc-founder-layout)>*{min-width:0;max-width:100%}
+  html body :is(.hero-photo-column .hero-card img,.sc-founder-photo,.expert-photo-wrap img,.portrait img,.founder-photo img){display:block;width:100%;max-width:100%;height:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important}
+  html body .sc-founder-photo{max-width:min(280px,100%)!important;margin-inline:auto}
+  html body .hero-photo-column .hero-card img{max-height:none!important}
+  /* Reading options remain available immediately below the navigation, in flow. */
+  html body .sc-a11y{position:relative!important;inset:auto!important;z-index:auto!important;max-width:100%;width:calc(100% - 28px);margin:10px auto}
+  html body .sc-a11y-toggle{min-height:44px!important;font-size:15px!important;max-width:100%;box-shadow:none}
+  html body .sc-a11y-panel{position:static!important;inset:auto!important;width:100%!important;max-width:100%!important;max-height:none!important;margin-top:8px;box-sizing:border-box;overflow:visible!important}
+  html body .sc-a11y-panel[hidden]{display:none!important}
+  html body .sc-a11y-panel button{min-height:44px!important}
+  html body .sc-residential-mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:1300;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d7e5f2;box-shadow:0 -3px 16px #153c5820;box-sizing:border-box;margin:0}
+  html body .sc-residential-mobile-bar a{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:44px!important;min-width:0!important;padding:6px 4px;border:1px solid #d7e5f2;border-radius:9px;background:#eaf4ff;color:#163047!important;font:700 15px/1.25 Arial,Helvetica,sans-serif;text-decoration:none;white-space:normal;box-sizing:border-box}
+  html body .sc-residential-mobile-bar a:last-child{background:#1268ae;border-color:#1268ae;color:#fff!important}
+  html.sc-a11y-contrast body .sc-residential-mobile-bar{background:#000;border-color:#fff}
+  html.sc-a11y-contrast body .sc-residential-mobile-bar a{background:#000!important;border-color:#fff!important;color:#ffdc54!important}
+  html body .sc-business-footer{padding-bottom:30px!important}
+}
